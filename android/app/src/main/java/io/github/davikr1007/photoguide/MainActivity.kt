@@ -44,7 +44,7 @@ class MainActivity : Activity() {
         add(Ui.button(this, "가이드 켜고 삼성 카메라 열기", primary = true) { start(openCamera = true) }, 20f)
         add(Ui.button(this, "가이드만 켜기") { start(openCamera = false) }, 8f)
         add(Ui.button(this, "가이드 끄기") {
-            startService(Intent(this, OverlayService::class.java).setAction(OverlayService.ACTION_STOP))
+            stopService(Intent(this, OverlayService::class.java))
             window.decorView.postDelayed({ refresh() }, 300)
         }, 8f)
         runText = Ui.text(this, "", 13.5f, "#FFFFD43B")
