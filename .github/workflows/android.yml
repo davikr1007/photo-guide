@@ -1,0 +1,82 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      # 서명 키는 저장소에 넣지 않고 Actions 캐시에만 둬요. 같은 키로 서명해야 업데이트 설치가 돼요.
+      - name: Restore signing key
+        id: key
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/pg-signing
+          key: pg-signing-key-v1
+
+      - name: Create signing key (first run only)
+        if: steps.key.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/pg-signing
+          openssl rand -hex 24 > ~/pg-signing/pass
+          keytool -genkeypair -keystore ~/pg-signing/release.jks -alias photoguide \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$(cat ~/pg-signing/pass)" -keypass "$(cat ~/pg-signing/pass)" \
+            -dname "CN=Photo Guide"
+
+      - name: Save signing key
+        if: steps.key.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/pg-signing
+          key: pg-signing-key-v1
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          export PG_KEYSTORE="$HOME/pg-signing/release.jks"
+          export PG_KEYSTORE_PASS="$(cat "$HOME/pg-signing/pass")"
+          gradle --no-daemon --stacktrace assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../photo-guide.apk
+          ls -la ../photo-guide.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photo-guide-apk
+          path: photo-guide.apk
+
+      - name: Publish to release "android-latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android-latest --yes --cleanup-tag || true
+          gh release create android-latest photo-guide.apk \
+            --title "구도 가이드 안드로이드 앱 (빌드 ${GITHUB_RUN_NUMBER})" \
+            --notes "삼성 카메라 위에 구도 안내선을 띄우는 앱이에요. photo-guide.apk를 받아서 설치해요." \
+            --target "${GITHUB_SHA}"

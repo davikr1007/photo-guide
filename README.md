@@ -7,3 +7,14 @@
 - 찍은 사진은 휴대폰에만 저장되고 어디에도 올라가지 않아요
 
 Chrome이나 삼성 인터넷에서 열고 메뉴의 홈 화면에 추가로 설치해 쓰세요.
+
+## 안드로이드 앱 (삼성 카메라 위에 띄우기)
+
+`android/` 폴더는 삼성 카메라 앱 위에 안내선과 팁을 반투명하게 띄우는 작은 안드로이드 앱이에요.
+터치는 아래 카메라로 그대로 넘어가서 셔터와 줌을 평소처럼 쓸 수 있어요.
+
+- 설치 파일: [photo-guide.apk](https://github.com/davikr1007/photo-guide/releases/download/android-latest/photo-guide.apk)
+- 필요한 권한: 다른 앱 위에 표시 (알림은 '끄기' 버튼용, 거절해도 돼요)
+- 인터넷, 사진, 파일 권한은 쓰지 않아요
+
+`android/`를 바꿔서 main에 올리면 GitHub Actions가 APK를 다시 만들어 같은 주소에 올려요.
