@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 구도 가이드</title>
+<meta name="claude:search" content="휴대폰으로 인물, 풍경, 음식 사진을 찍을 때 바로 꺼내 보는 구도 가이드입니다. 모드를 하나 누르면 그림으로 된 구도 카드와 짧은 팁이 나오고, 카메라 화면 위에 바로 안내선을 띄우고 찍을 수 있으며, 찍은 사진 위에도 삼분할·황금비·대각선 안내선을 겹쳐 구도를 확인할 수 있습니다. 갤럭시 카메라 설정 팁과 나만의 촬영 메모도 저장합니다. 사진 촬영 팁, 구도 치트시트.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#111418,#eef0f3);--sub:light-dark(#555c66,#a9b0ba);--line:light-dark(#e3e6ea,#262a31);--panel:light-dark(#f3f5f7,#181b21);--acc:light-dark(#1b5ff0,#6b97ff);--on:#fff;--tint:#e8604c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body[data-m=landscape]{--tint:#1798ad}body[data-m=food]{--tint:#e98a12}body[data-m=memo]{--tint:var(--acc)}
+.band{padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px));max-width:760px;margin:0 auto}
+header{padding-top:18px;padding-bottom:6px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+header p{margin:0;color:var(--sub);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:8px;padding-bottom:8px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--panel);border-radius:14px;padding:4px}
+.tabs button{min-height:48px;border:0;border-radius:11px;background:transparent;color:var(--ink);font:600 16px/1.1 inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--tint);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.pic{position:relative;border-radius:18px;overflow:hidden;background:#222;margin:0 auto}
+.pic svg{display:block;width:100%;height:auto}
+.pic.v{max-width:min(100%,420px)}
+.card h2{font-size:22px;line-height:1.2;margin:14px 0 4px}
+.card .why{margin:0 0 8px;color:var(--sub);font-size:15px}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:4px 0}
+.card li b{color:var(--tint)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px}
+.pager button,.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px inherit;cursor:pointer}
+.pager button:disabled{opacity:.35}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--tint);width:22px;border-radius:4px}
+.guide{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.chip{min-height:40px;padding:0 13px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section.blk{padding-top:26px;padding-bottom:6px}
+h3{font-size:20px;line-height:1.2;margin:0 0 10px}
+.check{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.check li button{width:100%;text-align:left;min-height:48px;padding:10px 12px 10px 44px;position:relative;border-radius:12px;border:0;background:var(--panel);color:var(--ink);font:16px/1.4 inherit;cursor:pointer}
+.check li button::before{content:"";position:absolute;left:13px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:6px;border:2px solid var(--sub)}
+.check li button[aria-pressed=true]{color:var(--sub);text-decoration:line-through}
+.check li button[aria-pressed=true]::before{background:var(--tint);border-color:var(--tint)}
+.shot{background:var(--panel);border-radius:18px;padding:16px}
+.shot p{margin:0 0 12px;color:var(--sub);font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn.main{background:var(--tint);border-color:var(--tint);color:#fff}
+label.btn{display:inline-flex;align-items:center}
+label.btn input{position:absolute;width:1px;height:1px;opacity:0}
+#view{position:relative;margin-top:12px;display:none}
+#view img{display:block;width:100%;height:auto;border-radius:12px}
+#view svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.galaxy{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.galaxy li{border-top:1px solid var(--line);padding-top:10px}
+.galaxy b{display:block}
+.galaxy span{color:var(--sub);font-size:15px}
+.small{font-size:13px;color:var(--sub)}
+form{display:grid;gap:8px;margin-bottom:14px}
+input[type=text],textarea{width:100%;font:16px/1.45 inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.notes{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.notes li{background:var(--panel);border-radius:14px;padding:12px 14px}
+.notes h4{margin:0 0 4px;font-size:17px}
+.notes p{margin:0 0 8px;white-space:pre-wrap}
+.notes .row button{min-height:40px}
+.empty{color:var(--sub)}
+[hidden]{display:none!important}
+footer{padding-top:24px;padding-bottom:40px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+#cam{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);font-family:"IBM Plex Sans KR",system-ui,sans-serif;touch-action:manipulation}
+#cam[hidden]{display:none}
+#ctop{padding:8px 10px 6px;display:grid;gap:6px}
+.cmodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px}
+.cmodes button,.crec button,.ctool,#toGuide{min-height:40px;border-radius:20px;border:0;background:rgba(255,255,255,.14);color:#fff;font:600 15px inherit;padding:0 12px;cursor:pointer}
+.cmodes button[aria-selected=true]{background:#fff;color:#000}
+.crec{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.crec::-webkit-scrollbar{display:none}
+.crec button{flex:none;font-weight:500;font-size:14px;min-height:36px}
+.crec button[aria-pressed=true]{background:#ffd43b;color:#000}
+#stage{position:relative;display:grid;place-items:center;overflow:hidden}
+#frame{position:relative;overflow:hidden;background:#111}
+#vid{display:block;width:100%;height:100%;object-fit:cover}
+#vid.mir{transform:scaleX(-1)}
+#cgrid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hints{position:absolute;inset:0;pointer-events:none}
+.hl{position:absolute;left:0;right:0;border-top:2px dashed #ffd43b}
+.hv{position:absolute;top:0;bottom:0;border-left:2px dashed #ffd43b}
+.hz{position:absolute;border:2px dashed #ffd43b;border-radius:8px}
+.hm{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #ffd43b;border-radius:50%}
+.hint-t{position:absolute;font:700 13px/1.2 inherit;color:#000;background:#ffd43b;padding:3px 7px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-50%)}
+#level{position:absolute;left:50%;top:50%;width:44%;height:0;margin-left:-22%;border-top:2px solid rgba(255,255,255,.9);pointer-events:none;box-shadow:0 0 2px #000}
+#level.ok{border-color:#37d67a}
+#level span{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:600 13px inherit;text-shadow:0 0 3px #000}
+#angle{position:absolute;right:8px;top:8px;font:700 14px inherit;background:rgba(0,0,0,.55);padding:5px 9px;border-radius:8px;pointer-events:none}
+#angle.ok{background:#1f9d55}
+#focus{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:2px solid #ffd43b;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .4s}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#camMsg{position:absolute;inset:0;display:grid;place-content:center;gap:12px;padding:24px;text-align:center;background:#000}
+#camMsg p{margin:0;max-width:32em;color:#ddd}
+#camMsg button{justify-self:center;min-height:48px;padding:0 22px;border-radius:24px;border:0;background:#fff;color:#000;font:700 16px inherit}
+#tipBar{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(0,0,0,.6);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.4;pointer-events:auto}
+#tipBar ul{margin:6px 0 0;padding-left:1.1em}
+#tipBar li{margin:3px 0}
+#tipBar b{color:#ffd43b}
+#cbot{padding:8px 12px 14px;display:grid;gap:10px}
+#ctools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.ctool[aria-pressed=true]{background:#fff;color:#000}
+#evRow{display:flex;align-items:center;gap:10px}
+#evRow input{flex:1;accent-color:#ffd43b;height:32px}
+#crow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#thumb{justify-self:start;width:52px;height:52px;border-radius:12px;border:2px solid #fff;background:#222 center/cover no-repeat;cursor:pointer}
+#shutter{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:inset 0 0 0 4px #000;cursor:pointer}
+#shutter:active{transform:scale(.94)}
+#flip{justify-self:end;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:600 13px inherit;cursor:pointer}
+#pv{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.92);display:grid;grid-template-rows:minmax(0,1fr) auto;padding:16px;gap:12px;color:#fff}
+#pv[hidden]{display:none}
+#pv img{width:100%;height:100%;object-fit:contain}
+#pv .row{justify-content:center}
+#pv p{margin:0;text-align:center;color:#ccc;font-size:14px}
+#backCam{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;min-height:52px;padding:0 20px;border-radius:26px;border:0;background:var(--tint);color:#fff;font:700 16px inherit;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+</style>
+</head>
+<body data-m="portrait">
+<section id="cam" aria-label="카메라">
+  <div id="ctop">
+    <div class="cmodes" role="tablist" id="cmodes">
+      <button role="tab" id="c-portrait" data-m="portrait">인물</button>
+      <button role="tab" id="c-landscape" data-m="landscape">풍경</button>
+      <button role="tab" id="c-food" data-m="food">음식</button>
+      <button id="toGuide" type="button">가이드</button>
+    </div>
+    <div class="crec" id="crec"></div>
+  </div>
+  <div id="stage">
+    <div id="frame">
+      <video id="vid" playsinline muted autoplay></video>
+      <svg id="cgrid" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <div id="hints"></div>
+      <div id="level" hidden><span></span></div>
+      <div id="angle" hidden></div>
+      <div id="focus"></div>
+      <div id="flash"></div>
+    </div>
+    <div id="camMsg" hidden><p id="camMsgT">카메라를 켜면 화면 위에 구도 안내선이 떠요.</p><button type="button" id="camStart">카메라 켜기</button></div>
+    <div id="tipBar"></div>
+  </div>
+  <div id="cbot">
+    <div id="ctools">
+      <button type="button" class="ctool" id="tGrid">안내선: 삼분할</button>
+      <button type="button" class="ctool" id="tLevel" aria-pressed="false">수평계</button>
+      <button type="button" class="ctool" id="tTips" aria-pressed="false">팁</button>
+      <button type="button" class="ctool" id="tEv" aria-pressed="false" hidden>밝기</button>
+      <button type="button" class="ctool" id="tTorch" aria-pressed="false" hidden>플래시</button>
+      <button type="button" class="ctool" id="tZoom" hidden>1x</button>
+    </div>
+    <div id="evRow" hidden><span>어둡게</span><input type="range" id="ev" aria-label="밝기"><span>밝게</span></div>
+    <div id="crow">
+      <button type="button" id="thumb" aria-label="방금 찍은 사진 보기"></button>
+      <button type="button" id="shutter" aria-label="촬영"></button>
+      <button type="button" id="flip" aria-label="앞뒤 카메라 바꾸기">전환</button>
+    </div>
+  </div>
+</section>
+<div id="pv" hidden><img id="pvImg" alt="방금 찍은 사진"><div><p id="pvNote">사진은 휴대폰의 Download 폴더에 저장됐어요. 갤러리 앱의 Download 앨범에서 볼 수 있어요.</p><div class="row" style="margin-top:10px"><button type="button" class="btn main" id="pvShare">공유하기</button><button type="button" class="btn" id="pvSave">다시 저장</button><button type="button" class="btn" id="pvClose">닫기</button></div></div></div>
+<button type="button" id="backCam" hidden>카메라로</button>
+
+<header class="band">
+  <h1>사진 구도 가이드</h1>
+  <p>찍기 직전에 한 번 보고 찍어요</p>
+</header>
+<nav class="band" aria-label="모드">
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" id="t-portrait" data-m="portrait">인물</button>
+    <button role="tab" id="t-landscape" data-m="landscape">풍경</button>
+    <button role="tab" id="t-food" data-m="food">음식</button>
+    <button role="tab" id="t-memo" data-m="memo">메모</button>
+  </div>
+</nav>
+
+<main>
+  <div id="guideView">
+    <div class="band">
+      <div class="rail" id="rail" tabindex="0" aria-label="구도 카드"></div>
+      <div class="pager">
+        <button id="prev" aria-label="이전 구도">‹ 이전</button>
+        <div class="dots" id="dots"></div>
+        <button id="next" aria-label="다음 구도">다음 ›</button>
+      </div>
+    </div>
+
+    <section class="band blk">
+      <h3>찍기 직전 체크</h3>
+      <ul class="check" id="check"></ul>
+    </section>
+
+    <section class="band blk">
+      <h3>찍은 사진 구도 확인</h3>
+      <div class="shot">
+        <p>갤럭시 카메라로 찍은 뒤 안내선을 겹쳐 봐요. 사진은 이 화면에서만 보이고 어디에도 올라가지 않아요.</p>
+        <div class="row">
+          <label class="btn main" id="camBtn">카메라로 찍기<input type="file" id="cam" accept="image/*" capture="environment"></label>
+          <label class="btn" id="galBtn">갤러리에서 고르기<input type="file" id="gal" accept="image/*"></label>
+        </div>
+        <div class="guide" id="ovl"></div>
+        <div id="view"><img id="photo" alt="확인할 사진"><svg id="photoGrid" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="memoView" hidden>
+    <section class="band blk">
+      <h3>갤럭시 카메라 설정</h3>
+      <ul class="galaxy" id="galaxy"></ul>
+      <p class="small">메뉴 이름과 위치는 기종과 One UI 버전에 따라 조금 달라요.</p>
+    </section>
+    <section class="band blk">
+      <h3>나만의 촬영 메모</h3>
+      <form id="noteForm">
+        <input type="text" id="noteTitle" placeholder="제목 (예: 눈 오는 날)" maxlength="60">
+        <textarea id="noteBody" placeholder="설정이나 팁을 적어 두세요"></textarea>
+        <div class="row"><button class="btn main" type="submit" id="noteSave">저장</button><button class="btn" type="button" id="noteCancel" hidden>취소</button></div>
+      </form>
+      <ul class="notes" id="notes"></ul>
+      <p class="small" id="noteHint">처음 들어 있는 메모는 예시예요. 고치거나 지워도 돼요. 메모는 이 폰의 이 브라우저에만 저장돼요.</p>
+    </section>
+  </div>
+</main>
+<footer class="band small">구도는 규칙이 아니라 출발점이에요. 마음에 드는 장면이면 일단 여러 장 찍어 두세요.</footer>
+
+<script>
+{
+const V=[300,400],H=[400,300];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* 그림 도구 */
+const lbl=(x,y,t,a='middle',s=14)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" font-weight="700" fill="#fff" stroke="rgba(0,0,0,.6)" stroke-width="3.5" paint-order="stroke" font-family="IBM Plex Sans KR,sans-serif">${t}</text>`;
+const ring=(x,y,r=11)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffd43b" stroke-width="3"/><circle cx="${x}" cy="${y}" r="3" fill="#ffd43b"/>`;
+const arrow=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffd43b" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)"/>`;
+const sky=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const person=(x,y,h,c='#e8604c',skin='#f0c9a8',hair='#2b2320')=>{
+  const k=v=>(v*h).toFixed(1);
+  return `<g><path d="M${x-k(.1)},${y-k(.76)} Q${x},${y-k(.8)} ${x+ +k(.1)},${y-k(.76)} L${x+ +k(.14)},${y-k(.42)} L${x+ +k(.05)},${y-k(.42)} L${x+ +k(.045)},${y} L${x+ +k(.008)},${y} L${x},${y-k(.36)} L${x-k(.008)},${y} L${x-k(.045)},${y} L${x-k(.05)},${y-k(.42)} L${x-k(.14)},${y-k(.42)} Z" fill="${c}"/><rect x="${x-k(.02)}" y="${y-k(.82)}" width="${k(.04)}" height="${k(.07)}" fill="${skin}"/><circle cx="${x}" cy="${y-k(.88)}" r="${k(.075)}" fill="${skin}"/><path d="M${x-k(.08)},${y-k(.86)} Q${x-k(.09)},${y-k(.98)} ${x},${y-k(.97)} Q${x+ +k(.09)},${y-k(.98)} ${x+ +k(.085)},${y-k(.8)} L${x+ +k(.06)},${y-k(.86)} Q${x},${y-k(.94)} ${x-k(.06)},${y-k(.86)} Z" fill="${hair}"/></g>`;
+};
+const mtn=(H0,c1,c2)=>`<path d="M0,${H0} L60,${H0-70} L110,${H0-35} L180,${H0-105} L250,${H0-40} L310,${H0-85} L400,${H0-20} L400,${H0} Z" fill="${c1}"/><path d="M0,${H0} L90,${H0-38} L160,${H0-12} L230,${H0-50} L330,${H0-8} L400,${H0-30} L400,${H0} Z" fill="${c2}"/>`;
+
+/* 안내선 */
+const GR={
+  thirds:{n:'삼분할',f:(w,h)=>{const xs=[w/3,2*w/3],ys=[h/3,2*h/3];return xs.map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="${h}"/>`).join('')+ys.map(y=>`<line x1="0" y1="${y}" x2="${w}" y2="${y}"/>`).join('')+xs.flatMap(x=>ys.map(y=>`<circle cx="${x}" cy="${y}" r="${w/100}" fill="rgba(255,255,255,.9)" stroke="none"/>`)).join('')}},
+  phi:{n:'황금비',f:(w,h)=>{const xs=[w*.382,w*.618],ys=[h*.382,h*.618];return xs.map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="${h}"/>`).join('')+ys.map(y=>`<line x1="0" y1="${y}" x2="${w}" y2="${y}"/>`).join('')}},
+  diag:{n:'대각선',f:(w,h)=>`<line x1="0" y1="0" x2="${w}" y2="${h}"/><line x1="${w}" y1="0" x2="0" y2="${h}"/>`},
+  center:{n:'가운데',f:(w,h)=>`<line x1="${w/2}" y1="0" x2="${w/2}" y2="${h}"/><line x1="0" y1="${h/2}" x2="${w}" y2="${h/2}"/><circle cx="${w/2}" cy="${h/2}" r="${Math.min(w,h)/6}" fill="none"/>`}
+};
+const gridSvg=(g,w,h,sw)=>`<g stroke="rgba(255,255,255,.85)" stroke-width="${sw}" fill="none" style="filter:drop-shadow(0 0 1px rgba(0,0,0,.7))">${GR[g].f(w,h)}</g>`;
+
+/* 구도 카드 */
+const DATA={
+portrait:[
+ {t:'전신, 다리 길어 보이게',why:'서서 찍는 기본 전신 컷이에요.',r:V,g:'thirds',
+  art:(w,h)=>`<defs>${sky('s1','#cfe3f5','#f6efe4')}</defs><rect width="${w}" height="${h}" fill="url(#s1)"/><rect y="330" width="${w}" height="70" fill="#d6c6ad"/>${person(150,392,300)}${ring(150,392)}${lbl(150,72,'머리 위 여백은 조금만')}${lbl(14,368,'폰은 허리 아래 높이','start',13)}`,
+  tips:['폰을 <b>허리~무릎 높이</b>로 낮추고 화면을 살짝 위로 기울여요.','<b>발끝을 화면 맨 아래</b>에 붙이면 다리가 길어 보여요.','머리 위 여백은 손가락 한 마디 정도만 남겨요.','1배 렌즈로 찍어요. 0.5배는 가장자리 사람을 늘려 보이게 해요.']},
+ {t:'상반신, 얼굴 또렷하게',why:'얼굴과 표정이 주인공일 때예요.',r:V,g:'thirds',
+  art:(w,h)=>`<rect width="${w}" height="${h}" fill="#e6ddd0"/><circle cx="50" cy="80" r="38" fill="#f6efe2" opacity=".8"/><circle cx="250" cy="60" r="28" fill="#cfe0d4" opacity=".8"/><circle cx="260" cy="200" r="44" fill="#f3e3c9" opacity=".7"/><path d="M20,400 C30,320 90,282 150,278 C210,282 270,320 280,400 Z" fill="#e8604c"/><rect x="132" y="200" width="36" height="84" fill="#eebf9c"/><ellipse cx="150" cy="150" rx="52" ry="66" fill="#f0c9a8"/><path d="M96,165 Q86,72 150,76 Q216,72 206,170 L198,130 Q150,98 104,130 Z" fill="#2b2320"/><ellipse cx="130" cy="134" rx="5" ry="3.5" fill="#2b2320"/><ellipse cx="170" cy="134" rx="5" ry="3.5" fill="#2b2320"/><path d="M138,180 Q150,188 162,180" stroke="#b5574a" stroke-width="3" fill="none" stroke-linecap="round"/>${ring(130,134,9)}${ring(170,134,9)}${lbl(8,122,'눈 높이','start',13)}${lbl(150,385,'가슴 중간에서 자르기')}`,
+  tips:['<b>눈을 위쪽 1/3 선</b>에 맞춰요.','목, 허리, 무릎 같은 <b>관절에서 자르지 않아요</b>. 가슴이나 허벅지 중간에서 잘라요.','<b>2배 이상 줌</b>으로 조금 떨어져 찍으면 얼굴 비율이 자연스러워요.','배경을 흐리게 하고 싶으면 <b>인물 사진 모드</b>를 써요.']},
+ {t:'풍경 속 아내',why:'여행지에서 장소와 사람을 함께 담을 때예요.',r:V,g:'thirds',
+  art:(w,h)=>`<defs>${sky('s3','#6fa8dc','#d6e8f5')}</defs><rect width="${w}" height="${h}" fill="url(#s3)"/><g transform="scale(.75,1)">${mtn(267,'#7b93a8','#5d7a8c')}</g><rect y="267" width="${w}" height="133" fill="#8bb174"/><path d="M0,320 Q150,300 300,330 L300,400 L0,400 Z" fill="#76a05f"/>${person(200,340,120,'#f4f1ea')}${arrow(180,232,95,232)}${lbl(100,214,'보는 쪽에 여백')}${ring(200,267,10)}`,
+  tips:['사람을 <b>왼쪽이나 오른쪽 1/3 선</b>에 세워요.','얼굴이 향한 쪽으로 <b>공간을 남겨요</b>.','수평선이 <b>목이나 머리를 가로지르지 않게</b> 높이를 바꿔요.','사람은 작게, 장소는 크게 담아도 괜찮아요.']},
+ {t:'자연스러운 순간',why:'굳은 표정 대신 편한 모습을 담고 싶을 때예요.',r:V,g:'phi',
+  art:(w,h)=>`<defs>${sky('s4','#f3e7d3','#e9d7bd')}</defs><rect width="${w}" height="${h}" fill="url(#s4)"/><path d="M80,400 L140,180 L170,180 L260,400 Z" fill="#cdb594"/><circle cx="40" cy="190" r="34" fill="#9dbb85"/><circle cx="270" cy="160" r="40" fill="#9dbb85"/><rect x="36" y="200" width="8" height="70" fill="#7a5a3c"/><rect x="266" y="170" width="8" height="80" fill="#7a5a3c"/>${person(115,372,230,'#5b7fb5')}<circle cx="140" cy="235" r="10" fill="#ff8fa3"/>${ring(115,160,12)}${lbl(150,40,'걷기, 뒤돌아보기, 웃기')}`,
+  tips:['걷기, 뒤돌아보기, 머리 넘기기처럼 <b>움직임</b>을 주고 여러 장 찍어요.','"카메라 말고 저기 봐"처럼 <b>시선을 다른 곳에</b> 두게 해요.','커피, 꽃, 모자 같은 <b>소품</b>을 들면 손이 편해져요.','몸을 카메라에 비스듬히, 한 발을 살짝 앞으로 내면 날씬해 보여요.']},
+ {t:'해 질 녘 역광',why:'노을이나 햇살이 예쁜 시간대예요.',r:V,g:'thirds',
+  art:(w,h)=>`<defs>${sky('s5','#f6a46b','#f7d7b0')}<radialGradient id="sun5"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffd68a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd68a" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#s5)"/><circle cx="200" cy="200" r="90" fill="url(#sun5)"/><rect y="300" width="${w}" height="100" fill="#b06b54"/>${person(140,394,270,'#4a3038','#6b4b4b','#2a1c1f')}${ring(200,200,14)}${lbl(150,60,'해는 뒤쪽 비스듬히')}`,
+  tips:['해를 <b>아내 뒤쪽 비스듬히</b> 두면 머리카락에 빛 테두리가 생겨요.','<b>얼굴을 탭</b>해서 초점과 밝기를 맞춰요. 얼굴이 어두우면 밝기 막대를 올려요.','<b>해 지기 전 한 시간</b>이 빛이 가장 부드러워요.','정오의 머리 위 햇빛은 눈 밑 그림자를 만들어서 그늘로 옮겨요.']}
+],
+landscape:[
+ {t:'수평선은 1/3에',why:'바다, 들판, 산처럼 넓은 장면의 기본이에요.',r:H,g:'thirds',
+  art:(w,h)=>`<defs>${sky('l1','#5f9fd8','#f4d3a6')}${sky('w1','#2d7093','#1d4f6b')}</defs><rect width="${w}" height="${h}" fill="url(#l1)"/><circle cx="300" cy="186" r="20" fill="#fff0c2"/><rect y="200" width="${w}" height="100" fill="url(#w1)"/><line x1="0" y1="200" x2="${w}" y2="200" stroke="#ffd43b" stroke-width="3"/>${lbl(200,60,'하늘이 멋지면 땅은 1/3만')}${lbl(200,262,'수평선은 꼭 수평으로')}`,
+  tips:['하늘이 멋지면 수평선을 <b>아래 1/3</b>, 땅이나 물이 멋지면 <b>위 1/3</b>에 둬요.','수평선을 <b>화면 가운데</b>에 두면 밋밋해져요. 반영 사진만 예외예요.','<b>수평 안내선</b>을 켜고 기울지 않게 맞춰요.']},
+ {t:'앞에 무언가 넣기',why:'사진이 납작해 보일 때 깊이를 더해요.',r:H,g:'thirds',
+  art:(w,h)=>`<defs>${sky('l2','#8cc0e8','#e3f0f8')}</defs><rect width="${w}" height="${h}" fill="url(#l2)"/>${mtn(200,'#a6b8c8','#8aa1b4')}<rect y="200" width="${w}" height="100" fill="#9cc27f"/><g stroke="#4f7a3a" stroke-width="4">${[[40,300,40,215],[75,300,80,200],[110,300,105,230]].map(a=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}"/>`).join('')}</g><circle cx="40" cy="212" r="18" fill="#f2c94c"/><circle cx="80" cy="196" r="22" fill="#ef7a6a"/><circle cx="105" cy="226" r="16" fill="#f2c94c"/>${ring(80,196,28)}${lbl(140,150,'가까운 꽃, 돌, 난간','start')}`,
+  tips:['아래쪽에 <b>가까운 꽃, 돌, 난간</b>을 넣으면 멀고 가까운 느낌이 살아요.','<b>0.5배 광각</b>으로 바꾸고 폰을 낮춰서 앞의 물체에 다가가요.','앞의 물체를 탭해 초점을 맞추면 배경이 살짝 흐려져요.']},
+ {t:'길과 강으로 시선 끌기',why:'길, 강, 다리, 난간이 있는 장면이에요.',r:H,g:'thirds',
+  art:(w,h)=>`<defs>${sky('l3','#9cc9ec','#eaf4fb')}</defs><rect width="${w}" height="${h}" fill="url(#l3)"/><rect y="100" width="${w}" height="200" fill="#8fbf76"/><path d="M90,300 L250,300 L272,100 L262,100 Z" fill="#c9b796"/><path d="M168,300 L172,300 L267,100 Z" fill="#fff" opacity=".8"/>${[[40,150],[330,140],[360,200],[20,230]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="22" fill="#5f9150"/>`).join('')}${ring(267,100,12)}${lbl(150,55,'선이 교차점으로 데려가요')}`,
+  tips:['길이나 강이 <b>아래 모서리에서 시작</b>해 안쪽으로 들어가게 잡아요.','선이 끝나는 곳을 <b>1/3 교차점</b> 가까이에 둬요.','끝에 사람이나 건물이 있으면 더 좋아요.']},
+ {t:'프레임 속 프레임',why:'창문, 나뭇가지, 터널, 문이 있을 때예요.',r:H,g:'center',
+  art:(w,h)=>`<defs>${sky('l4','#7fb3df','#f2dcb8')}</defs><rect width="${w}" height="${h}" fill="url(#l4)"/>${mtn(220,'#7f97ab','#64808f')}<rect y="220" width="${w}" height="80" fill="#6f9a5c"/><path fill-rule="evenodd" d="M0,0 H400 V300 H0 Z M110,300 V140 A90,90 0 0 1 290,140 V300 Z" fill="#3a2f2a"/>${lbl(200,40,'창문, 나무, 터널로 테두리')}`,
+  tips:['창틀, 아치, 나뭇가지로 <b>장면을 한 번 더 감싸요</b>.','테두리는 어두워도 괜찮아요. 바깥 장면에 <b>밝기를 맞춰요</b>.','테두리를 화면 가장자리에 고르게 둘러요.']},
+ {t:'물에 비친 반영',why:'호수, 웅덩이, 유리창에 비칠 때예요.',r:H,g:'center',
+  art:(w,h)=>`<defs>${sky('l5','#f2a07b','#f8d7b5')}${sky('w5','#f8d7b5','#d98a6c')}</defs><rect width="${w}" height="150" fill="url(#l5)"/><rect y="150" width="${w}" height="150" fill="url(#w5)"/>${mtn(150,'#7a5d6b','#5e4656')}<g transform="translate(0,300) scale(1,-1)" opacity=".55">${mtn(150,'#7a5d6b','#5e4656')}</g><line x1="0" y1="150" x2="${w}" y2="150" stroke="#ffd43b" stroke-width="3"/>${lbl(200,40,'반영은 수평선을 가운데에')}`,
+  tips:['반영 사진은 <b>수평선을 가운데</b>에 둬서 위아래를 똑같이 나눠요.','<b>바람 없는 이른 아침이나 저녁</b>에 물이 잔잔해요.','폰을 물 가까이 낮추면 반영이 더 크게 잡혀요.']}
+],
+food:[
+ {t:'위에서 90도',why:'납작한 음식이나 한 상 차림일 때예요.',r:V,g:'thirds',
+  art:(w,h)=>`<rect width="${w}" height="${h}" fill="#b98c5f"/>${[60,140,220,300,380].map(y=>`<line x1="0" y1="${y}" x2="${w}" y2="${y+6}" stroke="#a87b4f" stroke-width="2"/>`).join('')}<circle cx="150" cy="205" r="88" fill="#fbfaf6"/><circle cx="150" cy="205" r="66" fill="#f2efe6"/><circle cx="130" cy="190" r="22" fill="#e2563b"/><circle cx="170" cy="215" r="20" fill="#6aa84f"/><circle cx="150" cy="235" r="16" fill="#f1c232"/><circle cx="165" cy="180" r="12" fill="#a0522d"/><circle cx="62" cy="70" r="44" fill="#fbfaf6"/><circle cx="62" cy="70" r="30" fill="#c0392b"/><circle cx="262" cy="350" r="56" fill="#fbfaf6"/><circle cx="262" cy="350" r="40" fill="#f6e7b8"/><line x1="40" y1="300" x2="110" y2="390" stroke="#3b3b3b" stroke-width="5" stroke-linecap="round"/><line x1="55" y1="292" x2="125" y2="382" stroke="#3b3b3b" stroke-width="5" stroke-linecap="round"/>${lbl(150,24,'폰을 바닥과 평행하게',undefined,13)}`,
+  tips:['피자, 비빔밥, 한 상 차림처럼 <b>납작한 음식</b>에 잘 맞아요.','폰을 <b>바닥과 평행</b>하게 들어요. 기울면 그릇이 찌그러져 보여요.','그릇 일부가 <b>화면 밖으로 잘려도</b> 괜찮아요. 꽉 차 보여요.','수저, 컵 같은 소품으로 빈 곳을 채워요.']},
+ {t:'45도 비스듬히',why:'국물, 덮밥, 케이크처럼 높이가 있는 음식이에요.',r:V,g:'thirds',
+  art:(w,h)=>`<rect width="${w}" height="${h}" fill="#e9e2d6"/><rect y="200" width="${w}" height="200" fill="#b98c5f"/><ellipse cx="150" cy="300" rx="120" ry="46" fill="#fbfaf6"/><path d="M75,255 Q150,375 225,255 Z" fill="#fbfaf6"/><ellipse cx="150" cy="255" rx="75" ry="24" fill="#d9822b"/><ellipse cx="130" cy="250" rx="16" ry="6" fill="#f6e7b8"/><ellipse cx="170" cy="258" rx="12" ry="5" fill="#6aa84f"/><g stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"><path d="M125,225 q-10,-18 0,-34 q10,-16 0,-34"/><path d="M155,222 q-10,-18 0,-34 q10,-16 0,-34"/><path d="M185,225 q-10,-18 0,-34 q10,-16 0,-34"/></g>${ring(150,255,14)}${lbl(150,60,'앉은 눈높이에서 비스듬히')}`,
+  tips:['자리에 앉은 <b>눈높이 그대로</b> 찍으면 대략 45도예요.','<b>김이나 윤기</b>가 보이게 빛이 뒤에서 오는 방향으로 돌아 앉아요.','주인공 음식은 앞에, 반찬은 뒤에 살짝 흐리게 둬요.']},
+ {t:'정면 0도',why:'버거, 케이크 단면, 음료처럼 층이 보이는 음식이에요.',r:V,g:'thirds',
+  art:(w,h)=>`<defs>${sky('f3','#f4efe6','#e3d7c4')}</defs><rect width="${w}" height="${h}" fill="url(#f3)"/><rect y="300" width="${w}" height="100" fill="#b98c5f"/><ellipse cx="130" cy="296" rx="80" ry="10" fill="#9c7448"/><path d="M60,286 h140 v12 a10,10 0 0 1 -10,10 h-120 a10,10 0 0 1 -10,-10 z" fill="#d9a35b"/><rect x="58" y="268" width="144" height="18" rx="6" fill="#6b3a24"/><path d="M54,262 h152 l-8,10 l-10,-6 l-12,8 l-12,-8 l-12,8 l-12,-8 l-12,8 l-12,-8 l-12,8 l-12,-8 l-12,8 l-10,-6 z" fill="#f1c232"/><rect x="56" y="248" width="148" height="12" rx="6" fill="#6aa84f"/><rect x="62" y="236" width="136" height="12" rx="5" fill="#e2563b"/><path d="M62,236 Q130,168 198,236 Z" fill="#d9a35b"/><rect x="232" y="220" width="46" height="80" rx="6" fill="#fff" opacity=".55"/><rect x="236" y="244" width="38" height="52" rx="4" fill="#8e4b2a"/>${ring(130,256,12)}${lbl(150,60,'층이 보이게 정면에서')}`,
+  tips:['폰을 <b>음식 높이까지 낮춰</b> 정면에서 찍어요.','층, 단면, 음료 색이 <b>한눈에 보이는 쪽</b>을 앞으로 돌려요.','뒤 배경이 지저분하면 벽 쪽으로 자리를 옮겨요.']},
+ {t:'가까이 한 입',why:'메뉴 하나를 맛있어 보이게 꽉 채울 때예요.',r:V,g:'thirds',
+  art:(w,h)=>`<rect width="${w}" height="${h}" fill="#3a2b25"/><circle cx="160" cy="210" r="210" fill="#fbfaf6"/><circle cx="160" cy="210" r="175" fill="#e9b04a"/>${[[90,150],[130,300],[230,280],[70,260],[180,110],[250,180]].map(p=>`<path d="M${p[0]},${p[1]} q30,-20 60,0 q-30,20 -60,0" fill="none" stroke="#f6d27a" stroke-width="8" stroke-linecap="round"/>`).join('')}<circle cx="200" cy="133" r="40" fill="#fff"/><circle cx="200" cy="133" r="20" fill="#f5a623"/><circle cx="110" cy="210" r="9" fill="#4f8a3a"/><circle cx="135" cy="225" r="7" fill="#4f8a3a"/>${ring(200,133,26)}${lbl(150,385,'제일 맛있는 부분을 교차점에')}`,
+  tips:['<b>2배 줌</b>으로 한 걸음 물러나 찍으면 모양이 자연스러워요.','노른자, 치즈, 토핑처럼 <b>제일 맛있는 부분</b>을 1/3 교차점에 둬요.','그 부분을 탭해서 초점을 맞추고, 지원 기종이면 <b>음식 모드</b>로 색을 살려요.']},
+ {t:'빛은 창문 쪽에서',why:'어떤 각도든 빛이 맛을 정해요.',r:V,g:'center',
+  art:(w,h)=>`<defs><linearGradient id="lt" x1="0" x2="1"><stop offset="0" stop-color="#fff7dc" stop-opacity=".95"/><stop offset="1" stop-color="#fff7dc" stop-opacity="0"/></linearGradient></defs><rect width="${w}" height="${h}" fill="#b98c5f"/><rect x="0" y="40" width="24" height="320" fill="#cfe6f7"/><rect x="0" y="40" width="${w}" height="320" fill="url(#lt)"/><ellipse cx="172" cy="212" rx="70" ry="66" fill="#000" opacity=".22"/><circle cx="160" cy="200" r="66" fill="#fbfaf6"/><circle cx="160" cy="200" r="44" fill="#e2563b"/><rect x="250" y="160" width="30" height="80" rx="4" fill="#fff"/>${arrow(40,200,82,200)}${lbl(14,30,'창문','start',13)}${lbl(265,150,'흰 냅킨',undefined,13)}${lbl(150,385,'옆에서 오는 빛 + 반대편 받치기')}`,
+  tips:['<b>창가 자리</b>에서 빛이 옆이나 살짝 뒤에서 오게 앉아요.','<b>플래시는 꺼요</b>. 음식이 번들거리고 납작해 보여요.','그림자가 진하면 <b>흰 냅킨이나 메뉴판</b>을 반대편에 세워 빛을 받쳐요.','천장 조명 바로 아래에서는 폰 그림자가 생기지 않게 비켜 서요.']}
+]};
+
+const CHECK={
+ portrait:['렌즈를 옷으로 한 번 닦았어요','수평이 맞아요','머리 위와 발끝 여백을 봤어요','머리 뒤로 기둥이나 나무가 솟아 있지 않아요','한 장 말고 여러 장 찍어요'],
+ landscape:['수평선이 기울지 않았어요','수평선이 한가운데가 아니에요 (반영 사진 빼고)','앞쪽에 넣을 꽃, 돌, 난간을 찾아봤어요','하늘이 하얗게 날아가면 밝기를 내려요'],
+ food:['창가나 자연광 쪽이에요','플래시를 껐어요','물티슈, 영수증, 빈 컵을 치웠어요','납작하면 위에서, 높으면 45도나 정면이에요','식기 전에 빨리 찍어요']
+};
+
+const GALAXY=[
+ ['수직/수평 안내선 켜기','카메라 앱 → 설정(톱니바퀴) → 수직/수평 안내선. 예전 기종은 "격자선"이에요. 화면에 삼분할 선이 늘 떠요.'],
+ ['촬영 구도 추천','설정 → 촬영 구도 추천 (지원 기종). 켜 두면 카메라가 구도를 제안하고 맞추라고 안내해요.'],
+ ['초점과 밝기','화면을 탭하면 초점이 맞고, 옆에 뜨는 밝기 막대로 밝기를 바꿔요. 길게 누르면 초점과 밝기가 고정돼요.'],
+ ['인물 사진 모드','배경을 흐리게 해서 아내가 또렷하게 떠요. 1배와 망원 중 고를 수 있는 기종이 많아요.'],
+ ['음식 모드','더보기 → 음식 (지원 기종). 가운데만 또렷하고 주변을 흐리게, 색을 진하게 찍어요.'],
+ ['연속 촬영','셔터 버튼을 아래로 끌거나 길게 누르면 연속으로 찍혀요. 기종과 설정에 따라 동작이 달라요.']
+];
+
+const SAMPLE=[{id:'s1',t:'눈 오는 날',b:'플래시를 켜면 떨어지는 눈송이가 잡혀요.\n화면을 탭해서 초점을 맞추고, 밝기를 살짝 내려요.\n슬로 모션으로 눈 내리는 장면을 찍어 봐요.'}];
+
+/* 상태 */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MODES=['portrait','landscape','food','memo'];
+let mode=MODES.includes(location.hash.slice(1))?location.hash.slice(1):store.get('pg.mode','portrait');
+let idx=0,ovl=store.get('pg.ovl','thirds');
+let notes=store.get('pg.notes',null);if(!Array.isArray(notes))notes=SAMPLE.slice();
+let editing=null;
+
+const $=id=>document.getElementById(id);
+const rail=$('rail'),dots=$('dots');
+
+function cardHtml(c,i){
+  const [w,h]=c.r,sw=w/220;
+  return `<article class="card" aria-label="${i+1}번째 구도"><div class="pic ${h>w?'v':'h'}"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(c.t)} 구도 그림"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ffd43b"/></marker></defs>${c.art(w,h)}${gridSvg(c.g,w,h,sw)}</svg></div><h2>${esc(c.t)}</h2><p class="why">${esc(c.why)} 안내선: ${GR[c.g].n}</p><ul>${c.tips.map(t=>`<li>${t}</li>`).join('')}</ul></article>`;
+}
+
+function renderMode(){
+  document.body.dataset.m=mode;
+  for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.m===mode);
+  const memo=mode==='memo';
+  $('guideView').hidden=memo;$('memoView').hidden=!memo;
+  if(memo){renderNotes();return}
+  const list=DATA[mode];
+  rail.innerHTML=list.map(cardHtml).join('');
+  dots.innerHTML=list.map(()=>'<i></i>').join('');
+  idx=Math.min(store.get('pg.idx.'+mode,0),list.length-1);
+  rail.scrollLeft=0;
+  requestAnimationFrame(()=>{rail.children[idx]?.scrollIntoView({block:'nearest',inline:'start'});setIdx(idx)});
+  $('check').innerHTML=CHECK[mode].map((t,i)=>`<li><button type="button" id="ck-${mode}-${i}" aria-pressed="false">${esc(t)}</button></li>`).join('');
+}
+function setIdx(i){
+  idx=i;const n=rail.children.length;
+  [...dots.children].forEach((d,k)=>d.className=k===i?'on':'');
+  $('prev').disabled=i<=0;$('next').disabled=i>=n-1;
+  store.set('pg.idx.'+mode,i);
+}
+function go(d){const n=rail.children.length;const i=Math.max(0,Math.min(n-1,idx+d));rail.children[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'});setIdx(i)}
+
+function setMode(m,push){mode=m;store.set('pg.mode',m);if(push&&location.hash!=='#'+m){try{history.replaceState(null,'','#'+m)}catch(e){location.hash=m}}renderMode()}
+
+/* 사진 확인 */
+function renderOvl(){
+  $('ovl').innerHTML=Object.entries(GR).map(([k,v])=>`<button type="button" class="chip" id="ov-${k}" data-g="${k}" aria-pressed="${k===ovl}">${v.n}</button>`).join('');
+  $('photoGrid').innerHTML=gridSvg(ovl,100,100,1.6).replace(/<line /g,'<line vector-effect="non-scaling-stroke" ').replace(/<circle /g,'<circle vector-effect="non-scaling-stroke" ');
+}
+let lastUrl=null;
+function showPhoto(f){
+  if(!f)return;
+  if(lastUrl)URL.revokeObjectURL(lastUrl);
+  lastUrl=URL.createObjectURL(f);
+  const img=$('photo');img.onload=()=>{$('view').style.display='block';$('view').scrollIntoView({block:'nearest'})};img.src=lastUrl;
+}
+
+/* 메모 */
+function renderNotes(){
+  $('galaxy').innerHTML=GALAXY.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');
+  $('notes').innerHTML=notes.length?notes.map(n=>`<li><h4>${esc(n.t||'제목 없음')}</h4><p>${esc(n.b)}</p><div class="row"><button class="btn" type="button" data-e="${esc(n.id)}">고치기</button><button class="btn" type="button" data-d="${esc(n.id)}">지우기</button></div></li>`).join(''):'<li class="empty">아직 메모가 없어요. 위에 적어 두면 여기 쌓여요.</li>';
+  $('noteHint').hidden=!notes.some(n=>n.id==='s1');
+}
+function saveNotes(){store.set('pg.notes',notes)}
+
+/* 이벤트 */
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m,true)});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
+let st;rail.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(rail.scrollLeft/(rail.clientWidth+12));if(i!==idx&&i>=0&&i<rail.children.length)setIdx(i)},80)},{passive:true});
+$('check').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+$('ovl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ovl=b.dataset.g;store.set('pg.ovl',ovl);renderOvl()});
+$('cam').addEventListener('change',e=>{showPhoto(e.target.files[0]);e.target.value=''});
+$('gal').addEventListener('change',e=>{showPhoto(e.target.files[0]);e.target.value=''});
+$('noteForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('noteTitle').value.trim(),b=$('noteBody').value.trim();
+  if(!t&&!b)return;
+  if(editing){const n=notes.find(x=>x.id===editing);if(n){n.t=t;n.b=b}}
+  else notes.unshift({id:'n'+Date.now(),t,b});
+  editing=null;$('noteTitle').value='';$('noteBody').value='';$('noteCancel').hidden=true;$('noteSave').textContent='저장';
+  saveNotes();renderNotes();
+});
+$('noteCancel').onclick=()=>{editing=null;$('noteTitle').value='';$('noteBody').value='';$('noteCancel').hidden=true;$('noteSave').textContent='저장'};
+$('notes').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.e){const n=notes.find(x=>x.id===b.dataset.e);if(!n)return;editing=n.id;$('noteTitle').value=n.t;$('noteBody').value=n.b;$('noteCancel').hidden=false;$('noteSave').textContent='고친 내용 저장';$('noteTitle').focus()}
+  if(b.dataset.d){const i=notes.findIndex(x=>x.id===b.dataset.d);if(i<0)return;if(b.dataset.sure){notes.splice(i,1);saveNotes();renderNotes()}else{b.dataset.sure='1';b.textContent='한 번 더 누르면 지워요'}}
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(MODES.includes(h)&&h!==mode)setMode(h,false)});
+
+renderOvl();renderMode();
+/* ===== 실시간 카메라 ===== */
+const T3=1/3,T6=2/3;
+const CAM={
+ portrait:[
+  {n:'전신',tip:'폰을 허리 아래로 낮추고 발끝을 노란 선에',lines:[{y:.05,t:'머리 위 여백'},{y:.97,t:'발끝은 여기'}]},
+  {n:'상반신',tip:'눈을 위 1/3 선에, 2배 줌으로 조금 떨어져서',lines:[{y:T3,t:'눈 높이'},{y:.93,t:'가슴 중간에서 자르기'}]},
+  {n:'풍경 속',tip:'사람은 옆 1/3 선에, 보는 쪽에 여백',vlines:[{x:T6,t:'사람'}],lvl:1},
+  {n:'자연스럽게',tip:'걷기·뒤돌아보기, 셔터를 여러 번',marks:[{x:.382,y:.382,t:'얼굴'}]},
+  {n:'역광',tip:'해는 뒤쪽 비스듬히, 얼굴을 탭해서 밝기 맞추기',marks:[{x:T6,y:T3,t:'해'}]}
+ ],
+ landscape:[
+  {n:'수평선',tip:'하늘이 멋지면 수평선을 아래 1/3에',lines:[{y:T6,t:'수평선'}],lvl:1},
+  {n:'전경',tip:'아래쪽에 가까운 꽃·돌을 넣기',zones:[{x:0,y:.68,w:.42,h:.32,t:'가까운 꽃·돌'}],lvl:1},
+  {n:'길·강',tip:'선이 아래 모서리에서 교차점으로',diag:[[.22,1,T6,T3]],marks:[{x:T6,y:T3,t:'끝점'}]},
+  {n:'프레임',tip:'창문·나무·터널로 테두리 만들기',g:'center',zones:[{x:.12,y:.12,w:.76,h:.76,t:'바깥은 테두리'}]},
+  {n:'반영',tip:'반영은 수평선을 가운데에',g:'center',lines:[{y:.5,t:'수평선'}],lvl:1}
+ ],
+ food:[
+  {n:'위에서 90°',tip:'폰을 바닥과 평행하게, 각도 90°에 맞추기',g:'center',ang:90},
+  {n:'45°',tip:'앉은 눈높이 그대로, 각도 45° 근처',ang:45,marks:[{x:.5,y:T6,t:'주인공'}]},
+  {n:'정면 0°',tip:'음식 높이까지 낮춰서 층이 보이게',ang:0,lines:[{y:T6,t:'테이블 선'}]},
+  {n:'가까이',tip:'2배 줌, 제일 맛있는 부분을 교차점에',marks:[{x:T6,y:T3,t:'제일 맛있는 곳'}]},
+  {n:'빛 방향',tip:'창문 빛이 옆에서 오게, 플래시는 끄기',g:'center'}
+ ]
+};
+const GORDER=['thirds','phi','diag','center','none'];
+const $c=id=>document.getElementById(id);
+const cam=$c('cam'),vid=$c('vid'),frame=$c('frame'),stage=$c('stage');
+let cMode=['portrait','landscape','food'].includes(mode)?mode:'portrait';
+let cIdx=0,gOver=null,levelOn=false,tipsOn=false,facing='environment',stream=null,track=null,caps={},torchOn=false,zoomList=[],zoomI=0,lastBlob=null,lastUrl2=null,starting=false;
+
+function rec(){return CAM[cMode][cIdx]}
+function curG(){return gOver||rec().g||'thirds'}
+function renderCam(){
+  for(const b of $c('cmodes').querySelectorAll('[data-m]'))b.setAttribute('aria-selected',b.dataset.m===cMode);
+  cIdx=Math.min(store.get('pg.idx.'+cMode,0),CAM[cMode].length-1);
+  $c('crec').innerHTML=CAM[cMode].map((r,i)=>`<button type="button" id="cr-${cMode}-${i}" data-i="${i}" aria-pressed="${i===cIdx}">${esc(r.n)}</button>`).join('');
+  drawHints();
+}
+function drawHints(){
+  const r=rec(),g=curG();
+  $c('cgrid').innerHTML=g==='none'?'':gridSvg(g,100,100,1.4).replace(/<line /g,'<line vector-effect="non-scaling-stroke" ').replace(/<circle /g,'<circle vector-effect="non-scaling-stroke" ')+(r.diag||[]).map(d=>`<line x1="${d[0]*100}" y1="${d[1]*100}" x2="${d[2]*100}" y2="${d[3]*100}" stroke="#ffd43b" stroke-width="2.5" stroke-dasharray="8 6" vector-effect="non-scaling-stroke"/>`).join('');
+  if(g==='none')$c('cgrid').innerHTML=(r.diag||[]).map(d=>`<line x1="${d[0]*100}" y1="${d[1]*100}" x2="${d[2]*100}" y2="${d[3]*100}" stroke="#ffd43b" stroke-width="2.5" stroke-dasharray="8 6" vector-effect="non-scaling-stroke"/>`).join('');
+  const p=v=>(v*100).toFixed(2)+'%';
+  const tag=(x,y,t)=>`<span class="hint-t" style="left:${p(Math.min(.82,Math.max(.18,x)))};top:${p(y)}">${esc(t)}</span>`;
+  let h='';
+  for(const l of r.lines||[])h+=`<div class="hl" style="top:${p(l.y)}"></div>`+tag(.5,Math.min(.95,Math.max(.04,l.y-.035)),l.t);
+  for(const l of r.vlines||[])h+=`<div class="hv" style="left:${p(l.x)}"></div>`+tag(l.x,.1,l.t);
+  for(const z of r.zones||[])h+=`<div class="hz" style="left:${p(z.x)};top:${p(z.y)};width:${p(z.w)};height:${p(z.h)}"></div>`+tag(z.x+z.w/2,z.y+.04,z.t);
+  for(const m of r.marks||[])h+=`<div class="hm" style="left:${p(m.x)};top:${p(m.y)}"></div>`+tag(m.x,m.y+.06,m.t);
+  $c('hints').innerHTML=h;
+  $c('tGrid').textContent='안내선: '+(g==='none'?'끔':GR[g].n);
+  if(r.lvl&&!levelOn)setLevel(true,false);
+  $c('angle').hidden=r.ang==null;
+  const d=DATA[cMode][cIdx];
+  $c('tipBar').innerHTML=`<div><b>${esc(r.n)}</b> · ${esc(r.tip)}</div>`+(tipsOn?`<ul>${d.tips.map(t=>`<li>${t}</li>`).join('')}</ul>`:'');
+}
+function setLevel(on,manual){levelOn=on;$c('tLevel').setAttribute('aria-pressed',on);if(!on)$c('level').hidden=true;if(on)askMotion()}
+
+/* 화면 맞추기 */
+function fit(){
+  const vw=vid.videoWidth||3,vh=vid.videoHeight||4,sr=stage.getBoundingClientRect();
+  const ar=vw/vh;let w=sr.width,h=w/ar;if(h>sr.height){h=sr.height;w=h*ar}
+  frame.style.width=w+'px';frame.style.height=h+'px';
+}
+const camRO=new ResizeObserver(fit);camRO.observe(stage);
+
+/* 카메라 켜기 */
+function msg(t,btn){$c('camMsgT').textContent=t;$c('camStart').hidden=!btn;$c('camMsg').hidden=false}
+function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;track=null}
+async function startCam(){
+  if(starting)return;starting=true;
+  stopCam();
+  if(!navigator.mediaDevices?.getUserMedia){starting=false;msg(window.isSecureContext?'이 브라우저는 카메라를 지원하지 않아요. Chrome이나 삼성 인터넷으로 열어 주세요.':'카메라는 https 주소에서만 켜져요. 이 페이지를 https 주소로 열어 주세요.',false);return}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:4032},height:{ideal:3024},aspectRatio:{ideal:4/3}}});
+  }catch(e){
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing}}})}catch(e2){
+      starting=false;
+      if(e2.name==='NotAllowedError')msg('카메라 권한이 꺼져 있어요. 주소창 왼쪽 아이콘 → 권한 → 카메라를 허용한 뒤 아래 버튼을 눌러 주세요.',true);
+      else msg('카메라를 켜지 못했어요. 다른 앱이 카메라를 쓰고 있으면 닫고 다시 눌러 주세요.',true);
+      return}
+  }
+  track=stream.getVideoTracks()[0];
+  vid.srcObject=stream;vid.classList.toggle('mir',facing==='user');
+  try{await vid.play()}catch(e){}
+  $c('camMsg').hidden=true;
+  setupCaps();fit();starting=false;
+}
+vid.addEventListener('loadedmetadata',fit);vid.addEventListener('resize',fit);
+
+function setupCaps(){
+  caps={};try{caps=track.getCapabilities?track.getCapabilities():{}}catch(e){}
+  const st=(()=>{try{return track.getSettings()}catch(e){return{}}})();
+  $c('tTorch').hidden=!caps.torch;torchOn=false;$c('tTorch').setAttribute('aria-pressed',false);
+  const ec=caps.exposureCompensation;
+  $c('tEv').hidden=!ec;if(!ec){$c('evRow').hidden=true;$c('tEv').setAttribute('aria-pressed',false)}
+  if(ec){const ev=$c('ev');ev.min=ec.min;ev.max=ec.max;ev.step=ec.step||.1;ev.value=st.exposureCompensation??0}
+  const z=caps.zoom;zoomList=[];
+  if(z&&z.max>z.min){zoomList=[z.min,1,2,3,5,10].filter((v,i,a)=>v>=z.min&&v<=z.max&&a.indexOf(v)===i).sort((a,b)=>a-b);zoomI=Math.max(0,zoomList.indexOf(st.zoom??1))}
+  $c('tZoom').hidden=zoomList.length<2;if(zoomList.length>1)$c('tZoom').textContent=fmtZ(zoomList[zoomI]);
+}
+const fmtZ=v=>(Math.round(v*10)/10)+'x';
+const apply=c=>track?track.applyConstraints({advanced:[c]}).catch(()=>{}):Promise.resolve();
+
+/* 촬영과 저장 */
+function stamp(){const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`}
+let lastName='';
+function saveBlob(b,name){const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+async function shoot(){
+  if(!track)return;
+  const fl=$c('flash');fl.style.transition='none';fl.style.opacity='.8';requestAnimationFrame(()=>{fl.style.transition='';fl.style.opacity='0'});
+  let blob=null;
+  if('ImageCapture' in window&&facing==='environment'){try{blob=await new ImageCapture(track).takePhoto();const bm=await createImageBitmap(blob);if((bm.width>bm.height)!==(vid.videoWidth>vid.videoHeight))blob=null;bm.close&&bm.close()}catch(e){blob=null}}
+  if(!blob){
+    const c=document.createElement('canvas');c.width=vid.videoWidth;c.height=vid.videoHeight;const x=c.getContext('2d');
+    if(facing==='user'){x.translate(c.width,0);x.scale(-1,1)}
+    x.drawImage(vid,0,0);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));
+  }
+  if(!blob)return;
+  lastBlob=blob;lastName='구도_'+stamp()+'.jpg';
+  saveBlob(blob,lastName);
+  if(lastUrl2)URL.revokeObjectURL(lastUrl2);lastUrl2=URL.createObjectURL(blob);
+  $c('thumb').style.backgroundImage=`url(${lastUrl2})`;
+  if(track&&torchOn)apply({torch:true});
+}
+
+/* 수평계·각도 */
+let gx=0,gy=9.8,gz=0,motionAsked=false,rafOn=false;
+function askMotion(){
+  if(motionAsked)return;motionAsked=true;
+  const go=()=>window.addEventListener('devicemotion',onMotion);
+  if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function')DeviceMotionEvent.requestPermission().then(s=>{if(s==='granted')go()}).catch(()=>{});
+  else go();
+}
+function onMotion(e){
+  const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  const k=.2;gx+=(a.x-gx)*k;gy+=(a.y-gy)*k;gz+=(a.z-gz)*k;
+  if(!rafOn){rafOn=true;requestAnimationFrame(drawMotion)}
+}
+function drawMotion(){
+  rafOn=false;
+  const n=Math.hypot(gx,gy,gz)||9.8,tilt=Math.acos(Math.min(1,Math.abs(gz)/n))*180/Math.PI;
+  const lv=$c('level');
+  if(levelOn&&tilt>25){
+    let th=Math.atan2(-gx,gy)*180/Math.PI+((screen.orientation&&screen.orientation.angle)||0);
+    th=((th+540)%360)-180;if(th>90)th-=180;if(th<-90)th+=180;
+    lv.hidden=false;lv.style.transform=`rotate(${-th}deg)`;lv.classList.toggle('ok',Math.abs(th)<1);
+    lv.firstChild.textContent=Math.abs(th)<1?'수평':Math.round(Math.abs(th))+'°';
+  }else lv.hidden=true;
+  const r=rec(),an=$c('angle');
+  if(r.ang!=null){const cur=Math.round(90-tilt);an.hidden=false;an.textContent=`각도 ${cur}° · 목표 ${r.ang}°`;an.classList.toggle('ok',Math.abs(cur-r.ang)<=5)}
+}
+
+/* 이벤트 */
+$c('cmodes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;cMode=b.dataset.m;gOver=null;store.set('pg.mode',cMode);mode=cMode;renderCam();if(!rec().ang)$c('angle').hidden=true});
+$c('crec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cIdx=+b.dataset.i;gOver=null;store.set('pg.idx.'+cMode,cIdx);for(const x of $c('crec').children)x.setAttribute('aria-pressed',x===b);drawHints()});
+$c('tGrid').onclick=()=>{const g=curG();gOver=GORDER[(GORDER.indexOf(g)+1)%GORDER.length];drawHints()};
+$c('tLevel').onclick=()=>setLevel(!levelOn,true);
+$c('tTips').onclick=()=>{tipsOn=!tipsOn;$c('tTips').setAttribute('aria-pressed',tipsOn);drawHints()};
+$c('tEv').onclick=()=>{const on=$c('evRow').hidden;$c('evRow').hidden=!on;$c('tEv').setAttribute('aria-pressed',on)};
+$c('ev').addEventListener('input',e=>apply({exposureMode:'continuous',exposureCompensation:+e.target.value}));
+$c('tTorch').onclick=()=>{torchOn=!torchOn;$c('tTorch').setAttribute('aria-pressed',torchOn);apply({torch:torchOn})};
+$c('tZoom').onclick=()=>{zoomI=(zoomI+1)%zoomList.length;$c('tZoom').textContent=fmtZ(zoomList[zoomI]);apply({zoom:zoomList[zoomI]})};
+$c('shutter').onclick=shoot;
+$c('flip').onclick=()=>{facing=facing==='environment'?'user':'environment';startCam()};
+$c('camStart').onclick=startCam;
+frame.addEventListener('click',e=>{
+  if(!track)return;const r=frame.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  const f=$c('focus');f.style.left=(x*100)+'%';f.style.top=(y*100)+'%';f.style.transition='none';f.style.opacity='1';setTimeout(()=>{f.style.transition='';f.style.opacity='0'},700);
+  if(navigator.mediaDevices.getSupportedConstraints().pointsOfInterest)apply({pointsOfInterest:[{x,y}],focusMode:'single-shot'}).then(()=>apply({pointsOfInterest:[{x,y}]}));
+});
+$c('thumb').onclick=()=>{if(!lastUrl2)return;$c('pvImg').src=lastUrl2;$c('pvShare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([lastBlob],lastName,{type:'image/jpeg'})]}));$c('pv').hidden=false};
+$c('pvClose').onclick=()=>{$c('pv').hidden=true};
+$c('pvSave').onclick=()=>{if(lastBlob)saveBlob(lastBlob,lastName)};
+$c('pvShare').onclick=()=>{navigator.share({files:[new File([lastBlob],lastName,{type:'image/jpeg'})]}).catch(()=>{})};
+function showCam(on){
+  cam.hidden=!on;$c('backCam').hidden=on;
+  if(on){renderCam();startCam()}else{stopCam();setMode(cMode,true);scrollTo(0,0)}
+}
+$c('toGuide').onclick=()=>showCam(false);
+$c('backCam').onclick=()=>{cMode=['portrait','landscape','food'].includes(mode)?mode:cMode;showCam(true)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam();else if(!cam.hidden)startCam()});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderCam();
+if(navigator.mediaDevices?.getUserMedia)startCam();else msg('카메라는 https 주소에서 Chrome이나 삼성 인터넷으로 열어야 켜져요.',false);
+
+}
+</script>
+</body>
+</html>
